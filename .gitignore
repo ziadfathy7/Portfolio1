@@ -1,0 +1,11 @@
+/.angular
+/node_modules
+/dist
+/tmp
+/out-tsc
+/.idea
+/.vscode/*
+!/.vscode/extensions.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+*.log

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/ziad-fathy-enterprise-portfolio/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

@@ -1,0 +1,43 @@
+# Free hosting on GitHub Pages (enable: Settings → Pages → Source: GitHub Actions).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # GitHub Pages has no redirect rules — duplicate index so refreshes on routes still load the app.
+      - run: cp dist/ziad-fathy-enterprise-portfolio/browser/index.html dist/ziad-fathy-enterprise-portfolio/browser/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/ziad-fathy-enterprise-portfolio/browser
+
+      - uses: actions/deploy-pages@v4
+        id: deployment
